@@ -1,0 +1,20 @@
+{
+  "servers": {
+    "CAST Imaging": {
+      "type": "http",
+      "url": "http://localhost:8090/mcp",
+      "headers": {
+        "x-api-key": "8rYohDr5.E8yPLnUcTbVzsdyUKC19VDEYSm277WDK",
+        "x-user-tenant": "default"
+      }
+    },
+    "CAST Gatekeeper": {
+      "type": "http",
+      "url": "http://localhost:8090/mcp/gatekeeper",
+      "headers": {
+        "x-api-key": "8rYohDr5.E8yPLnUcTbVzsdyUKC19VDEYSm277WDK",
+        "x-user-tenant": "default"
+      }
+    }
+  }
+}

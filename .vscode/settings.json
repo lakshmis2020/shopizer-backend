@@ -1,0 +1,16 @@
+{
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.compile.nullAnalysis.mode": "automatic",
+    "accessibility.signals.chatResponseReceived": {
+        "sound": "off"
+    },
+    "accessibility.signals.chatUserActionRequired": {
+        "sound": "off"
+    },
+    "chat.tools.terminal.autoApprove": {
+        "/^node -e \"\nconst data = require\\(String\\.raw\\\\`c:\\\\Users\\\\NBI\\\\AppData\\\\Roaming\\\\Code\\\\User\\\\workspaceStorage\\\\cabdeb2b9f5fef36dee5d9b0f3fd8237\\\\GitHub\\.copilot-chat\\\\chat-session-resources\\\\6bf9b0cf-a3a2-47c1-8946-8d1b0f21aeeb\\\\toolu_vrtx_01RfBbNLvXw5Li35VJsomLNS__vscode-1785312863402\\\\content\\.json\\\\`\\);\nconst apps = data\\.content;\nconst scored = apps\\.filter\\(a => a\\.last_snapshot && a\\.last_snapshot\\.softwareResiliency != null\\)\n  \\.map\\(a => \\(\\{name: a\\.name, score: a\\.last_snapshot\\.softwareResiliency\\}\\)\\)\n  \\.sort\\(\\(a,b\\) => b\\.score - a\\.score\\);\nscored\\.slice\\(0,5\\)\\.forEach\\(a => console\\.log\\(a\\.name \\+ ': ' \\+ a\\.score\\.toFixed\\(4\\)\\)\\);\n\"\n$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

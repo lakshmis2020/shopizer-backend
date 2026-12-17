@@ -1,0 +1,87 @@
+{
+  "mcpServers": {
+    "CAST Imaging MCP Server": {
+      "url": "https://demo-imaging-v3.castsoftware.com/mcp",
+      "type": "http",
+      "headers": {
+        "x-api-key": "41iSzZ4X.i1B1qtrWZxC3WeweOxC1iFSJL5TQeDKz",
+        "x-user-tenant": "default"
+      },
+      "autoApprove": [
+        "architectural_graph",
+        "architectural_graph",
+        "architectural_graph",
+        "architectural_graph",
+        "architectural_graph",
+        "architectural_graph",
+        "quality_insights",
+        "quality_insights",
+        "quality_insights",
+        "quality_insights",
+        "quality_insights",
+        "packages",
+        "transactions",
+        "transaction_profiles",
+        "data_graphs",
+        "data_graph_profiles",
+        "inter_applications_dependencies",
+        "application_database_explorer",
+        "object_profiles",
+        "application_iso_5055_explorer",
+        "advisors",
+        "quality_insight_violations",
+        "quality_insight_violations",
+        "quality_insight_violations",
+        "quality_insight_violations",
+        "quality_insight_violations",
+        "quality_insight_violations",
+        "quality_insight_violations",
+        "quality_insight_violations",
+        "quality_insight_violations",
+        "quality_insight_violations",
+        "quality_insight_violations",
+        "quality_insight_violations",
+        "quality_insight_violations",
+        "quality_insight_violations",
+        "package_interactions",
+        "package_interactions",
+        "package_interactions",
+        "source_files",
+        "source_files",
+        "source_files",
+        "objects",
+        "object_details",
+        "applications"
+      ]
+    },
+    "CAST Highlight MCP Server": {
+      "type": "http",
+      "url": "http://localhost:5185/mcp/",
+      "headers": {
+        "highlight_domain": "32963",
+        "highlight_api_key": "34524c78-7fd3-4ce8-99bb-70f5aaf69e8f"
+      },
+      "autoApprove": [
+        "list_applications",
+        "list_applications",
+        "get_application_info",
+        "get_application_details",
+        "get_application_details",
+        "list_portfolio_segmentations",
+        "get_segmentation_details"
+      ]
+    }
+  },
+  "inputs": [
+    {
+      "id": "imaging-key",
+      "type": "promptString",
+      "description": "CAST Imaging API Key"
+    },
+    {
+      "id": "imaging-tenant",
+      "type": "promptString",
+      "description": "Imaging tenant"
+    }
+  ]
+}
