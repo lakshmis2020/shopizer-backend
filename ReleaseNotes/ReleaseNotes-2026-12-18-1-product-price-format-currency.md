@@ -12,6 +12,7 @@ Replaced all 12 direct calls to `ProductPriceUtils.getAdminFormatedAmount(Mercha
 
 ## Modified components
 
+- [`ProductPriceUtils`](../sm-core/src/main/java/com/salesmanager/core/business/utils/ProductPriceUtils.java)
 - [`PricingServiceImpl`](../sm-core/src/main/java/com/salesmanager/core/business/services/catalog/pricing/PricingServiceImpl.java)
 - [`USPSShippingQuote`](../sm-core/src/main/java/com/salesmanager/core/business/modules/integration/shipping/impl/USPSShippingQuote.java)
 - [`StripePayment`](../sm-core/src/main/java/com/salesmanager/core/business/modules/integration/payment/impl/StripePayment.java)
@@ -46,4 +47,12 @@ CAST Imaging reports these UI transaction start points using the affected API op
 
 UAT should verify store-specific amount formatting in checkout and product-attribute workflows. Regression-test configured payment gateways and USPS shipping as their outgoing amount strings now use the currency formatter.
 
-**Validation note:** `git diff --check` passed. Compilation was not run because `JAVA_HOME` was unavailable in the development environment.
+**Validation note:** `git diff --check` passed. The `sm-core` Maven compile was attempted with JDK 27 but did not complete; dependency resolution was still in progress when the build was stopped.
+
+## CAST Gatekeeper improvements
+
+Addressed three non-critical findings reported for `ProductPriceUtils.getStoreFormatedAmountWithCurrency`:
+
+- Replaced the generic `Exception` catch with a catch for `IllformedLocaleException`, retaining the locale fallback while allowing unrelated errors to surface.
+- Removed the unused `throws Exception` declaration and its Javadoc tag.
+- Replaced the deprecated `Locale` constructor with `Locale.Builder`, using the store language and country codes.

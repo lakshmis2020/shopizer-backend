@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Currency;
 import java.util.Date;
 import java.util.HashSet;
+import java.util.IllformedLocaleException;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -288,10 +289,9 @@ public class ProductPriceUtils {
 	 * @param store
 	 * @param amount
 	 * @return String
-	 * @throws Exception
 	 */
 	// Utility
-	public String getStoreFormatedAmountWithCurrency(MerchantStore store, BigDecimal amount) throws Exception {
+	public String getStoreFormatedAmountWithCurrency(MerchantStore store, BigDecimal amount) {
 		if (amount == null) {
 			return "";
 		}
@@ -301,9 +301,12 @@ public class ProductPriceUtils {
 
 		try {
 			currency = store.getCurrency().getCurrency();
-			locale = new Locale(store.getDefaultLanguage().getCode(), store.getCountry().getIsoCode());
-		} catch (Exception e) {
-			LOGGER.error("Cannot create currency or locale instance for store " + store.getCode());
+			locale = new Locale.Builder()
+					.setLanguage(store.getDefaultLanguage().getCode())
+					.setRegion(store.getCountry().getIsoCode())
+					.build();
+		} catch (IllformedLocaleException e) {
+			LOGGER.error("Cannot create locale instance for store " + store.getCode(), e);
 		}
 
 		NumberFormat currencyInstance = null;
