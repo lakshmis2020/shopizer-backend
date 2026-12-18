@@ -91,6 +91,7 @@ public class BeanStreamPayment implements PaymentModule {
 		
 				String trnID = capturableTransaction.getTransactionDetails().get("TRANSACTIONID");
 				
+				// 2026-12-18 | Author: lakshmis2020 | Issue: BUG - incorrect format and currency for the product prices in checkout page (#1)
 				String amnt = productPriceUtils.getStoreFormatedAmountWithCurrency(store, order.getTotal());
 				
 				/**
